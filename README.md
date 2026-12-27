@@ -1,3 +1,7 @@
+> ![GASZU repository mark](assets/branding/gaszu-logo-128.png)
+>
+> **GASZU fork / mirror** — this repository copy is hosted under [gaszu](https://github.com/gaszu). The original project and its authorship remain with [Sleeper85/esphome-yambms](https://github.com/Sleeper85/esphome-yambms). This is a repository-level mark only; it does not rebrand the upstream application, claim its authorship, or imply endorsement.
+
 # YamBMS ( Yet another multi-BMS Merging Solution )
 
 [![Badge License: GPLv3](https://img.shields.io/badge/License-GPLv3-brightgreen.svg)](https://www.gnu.org/licenses/gpl-3.0)
