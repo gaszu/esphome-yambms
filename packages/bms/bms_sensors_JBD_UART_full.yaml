@@ -1,5 +1,5 @@
-# Updated : 2025.12.22
-# Version : 1.2.0
+# Updated : 2026.11.05
+# Version : 1.2.3
 # GitHub  : https://github.com/syssi/esphome-jdb-bms
 
 # YamBMS ( Yet another multi-BMS Merging Solution )
@@ -22,6 +22,10 @@ packages:
   bms_temperature_sensor: !include bms_temperature_sensor_6.yaml
   bms_errors_bitmask: !include bms_errors_bitmask_JBD.yaml
   bms_battery_soh: !include bms_base_battery_soh.yaml
+  bms_uart: !include
+    file: ../board/board_options_itf_${bms_uart_id}.yaml
+    vars:
+      uart_baud_rate: ${bms_uart_baud_rate | default(9600)}
 
 # +--------------------------------------+
 # | Component settings                   |
@@ -30,10 +34,6 @@ packages:
 external_components:
   - source: github://syssi/esphome-jbd-bms@main
     refresh: 0s
-
-uart:
-  - id: !extend ${bms_uart_id}
-    baud_rate: 9600
 
 jbd_bms:
   - id: jbd_bms${bms_id}
@@ -71,6 +71,12 @@ binary_sensor:
       id: bms${bms_id}_online_status
       device_id: bms_${bms_id}
       name: "online status"
+      trigger_on_initial_state: true
+      on_state:
+        then:
+          - lambda: |-
+              // Pass the current state to the update function
+              id(global_update_fault)(${CAT_BMS}, ${bms_id}, !x);
 
 switch:
   - platform: jbd_bms

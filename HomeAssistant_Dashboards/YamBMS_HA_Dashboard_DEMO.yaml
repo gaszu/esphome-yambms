@@ -1,5 +1,5 @@
-# Updated : 2026.01.14
-# Version : 1.6.0
+# Updated : 2026.11.14
+# Version : 1.8.2
 # GitHub  : https://github.com/Sleeper85/esphome-yambms
 
 # YamBMS ( Yet another multi-BMS Merging Solution )
@@ -25,10 +25,10 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: YamBMS - Battery
+            heading: 🔋 YamBMS - Battery
           - graph: line
             type: sensor
-            entity: sensor.yambms_demo_yambms_1_total_voltage
+            entity: sensor.yambms_demo_total_voltage
             detail: 2
             layout_options:
               grid_columns: 2
@@ -37,12 +37,12 @@ views:
             hours_to_show: 8
           - graph: line
             type: sensor
-            entity: sensor.yambms_demo_yambms_1_battery_soc
+            entity: sensor.yambms_demo_battery_soc
             detail: 2
             name: SoC
             hours_to_show: 8
           - type: gauge
-            entity: sensor.yambms_demo_yambms_1_current
+            entity: sensor.yambms_demo_current
             needle: true
             severity:
               green: 0
@@ -55,7 +55,7 @@ views:
               grid_columns: 2
               grid_rows: 3
           - type: gauge
-            entity: sensor.yambms_demo_yambms_1_power
+            entity: sensor.yambms_demo_power
             needle: true
             severity:
               green: 0
@@ -68,55 +68,55 @@ views:
               grid_columns: 2
               grid_rows: 3
           - type: tile
-            entity: sensor.yambms_demo_yambms_1_installed_battery_capacity
+            entity: sensor.yambms_demo_installed_battery_capacity
             name: Installed Battery Capacity
           - type: tile
-            entity: sensor.yambms_demo_yambms_1_battery_soh
+            entity: sensor.yambms_demo_battery_soh
             name: Battery SoH
           - type: tile
-            entity: sensor.yambms_demo_yambms_1_battery_capacity
+            entity: sensor.yambms_demo_battery_capacity
             name: Battery Capacity
           - type: tile
-            entity: sensor.yambms_demo_yambms_1_capacity_remaining
+            entity: sensor.yambms_demo_capacity_remaining
             name: Capacity Remaining
           - type: tile
-            entity: sensor.yambms_demo_yambms_1_delta_cell_voltage
+            entity: sensor.yambms_demo_delta_cell_voltage
             name: Delta Cell Voltage
           - type: tile
-            entity: binary_sensor.yambms_demo_yambms_1_bms_equalizing_state
+            entity: binary_sensor.yambms_demo_equalizing_state
             name: Equalizing state
           - type: entities
             entities:
-              - entity: sensor.yambms_demo_yambms_1_max_cell_voltage
+              - entity: sensor.yambms_demo_max_cell_voltage
                 name: Max Cell V.
-              - entity: sensor.yambms_demo_yambms_1_max_voltage_cell
+              - entity: sensor.yambms_demo_max_voltage_cell
                 name: Cell number
             layout_options:
               grid_columns: 2
               grid_rows: 2
           - type: entities
             entities:
-              - entity: sensor.yambms_demo_yambms_1_min_cell_voltage
+              - entity: sensor.yambms_demo_min_cell_voltage
                 name: Min Cell V.
-              - entity: sensor.yambms_demo_yambms_1_min_voltage_cell
+              - entity: sensor.yambms_demo_min_voltage_cell
                 name: Cell number
             layout_options:
               grid_columns: 2
               grid_rows: 2
           - type: entities
             entities:
-              - entity: sensor.yambms_demo_yambms_1_max_temperature
+              - entity: sensor.yambms_demo_max_temperature
                 name: Max temp.
-              - entity: sensor.yambms_demo_yambms_1_max_temperature_sensor
+              - entity: sensor.yambms_demo_max_temperature_sensor
                 name: Sensor number
             layout_options:
               grid_columns: 2
               grid_rows: 2
           - type: entities
             entities:
-              - entity: sensor.yambms_demo_yambms_1_min_temperature
+              - entity: sensor.yambms_demo_min_temperature
                 name: Min temp.
-              - entity: sensor.yambms_demo_yambms_1_min_temperature_sensor
+              - entity: sensor.yambms_demo_min_temperature_sensor
                 name: Sensor number
             layout_options:
               grid_columns: 2
@@ -125,7 +125,7 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: YamBMS - Status
+            heading: 📟 YamBMS - Status
           - type: tile
             entity: binary_sensor.yambms_demo_inverter_communication_status
             name: Inverter comm. status
@@ -133,290 +133,713 @@ views:
             entity: binary_sensor.yambms_demo_board_online_status
             name: Board status
           - type: tile
-            entity: sensor.yambms_demo_yambms_1_charging_status
+            entity: sensor.yambms_demo_charging_status
             name: Charging Status
           - type: tile
-            entity: sensor.yambms_demo_yambms_1_last_complete_charge
+            entity: sensor.yambms_demo_last_complete_charge
             name: Last Complete Charge
           - type: tile
-            entity: sensor.yambms_demo_yambms_1_charging_instruction
+            entity: sensor.yambms_demo_charging_instruction
             name: Charging Instruction
           - type: tile
-            entity: binary_sensor.yambms_demo_yambms_1_discharging_instruction
+            entity: binary_sensor.yambms_demo_discharging_instruction
             name: Discharging Instruction
           - type: tile
-            entity: sensor.yambms_demo_yambms_1_alarm
+            entity: sensor.yambms_demo_alarm
             name: Alarm
           - type: tile
-            entity: sensor.yambms_demo_yambms_1_warning
+            entity: sensor.yambms_demo_warning
             name: Warning
           - type: entities
             entities:
-              - entity: sensor.yambms_demo_yambms_1_bms_count
+              - entity: sensor.yambms_demo_bms_count
                 name: BMS count
-              - entity: sensor.yambms_demo_yambms_1_bms_combined
+              - entity: sensor.yambms_demo_bms_combined
                 name: BMS combined
-              - entity: sensor.yambms_demo_yambms_1_bms_blocking_charge
+              - entity: sensor.yambms_demo_bms_blocking_charge
                 name: BMS blocking charge
-              - entity: sensor.yambms_demo_yambms_1_bms_blocking_discharge
+              - entity: sensor.yambms_demo_bms_blocking_discharge
                 name: BMS blocking discharge
-              - entity: sensor.yambms_demo_yambms_1_bms_in_alarm
+              - entity: sensor.yambms_demo_bms_in_alarm
                 name: BMS in alarm
             layout_options:
               grid_columns: 2
               grid_rows: 4
           - type: entities
             entities:
-              - entity: sensor.yambms_demo_yambms_1_shunt_count
+              - entity: sensor.yambms_demo_shunt_count
                 name: Shunt count
-              - entity: sensor.yambms_demo_yambms_1_shunt_combined
+              - entity: sensor.yambms_demo_shunt_combined
                 name: Shunt combined
-            layout_options:
-              grid_columns: 2
-              grid_rows: 2
-          - type: tile
-            entity: sensor.yambms_demo_board_uptime
-            name: Board Uptime
-          - type: tile
-            entity: sensor.yambms_demo_board_esphome_version
-            name: ESPHome version
+            grid_options:
+              columns: 6
+              rows: 4
           - type: entities
             entities:
-              - entity: sensor.yambms_demo_yambms_1_requested_charge_voltage
+              - entity: sensor.yambms_demo_requested_charge_voltage
                 name: Requested Charge Voltage
-              - entity: sensor.yambms_demo_yambms_1_requested_charge_current
+              - entity: sensor.yambms_demo_requested_charge_current
                 name: Requested Charge Current
-              - entity: sensor.yambms_demo_yambms_1_requested_discharge_voltage
+              - entity: sensor.yambms_demo_requested_discharge_voltage
                 name: Requested Discharge Voltage
-              - entity: sensor.yambms_demo_yambms_1_requested_discharge_current
+              - entity: sensor.yambms_demo_requested_discharge_current
                 name: Requested Discharge Current
-              - entity: binary_sensor.yambms_demo_yambms_1_requested_force_charge
+              - entity: binary_sensor.yambms_demo_requested_force_charge
                 name: Requested Force Charge
-          - type: tile
-            entity: sensor.yambms_demo_yambms_1_running_version
-            name: Running version
-          - type: tile
-            entity: sensor.yambms_demo_yambms_1_last_version
-            name: Last version
         column_span: 1
       - type: grid
         cards:
           - type: heading
             heading_style: title
-            heading: BMS control
+            heading: ⚙️ BMS control
           - type: entities
             entities:
               - entity: switch.bms_1_online_status_switch
               - entity: switch.bms_1_charge_switch
               - entity: switch.bms_1_discharge_switch
-              - entity: switch.bms_1_balance_switch
             title: BMS 1
           - type: entities
             entities:
               - entity: switch.bms_2_online_status_switch
               - entity: switch.bms_2_charge_switch
               - entity: switch.bms_2_discharge_switch
-              - entity: switch.bms_2_balance_switch
             title: BMS 2
           - type: entities
             entities:
               - entity: switch.bms_3_online_status_switch
               - entity: switch.bms_3_charge_switch
               - entity: switch.bms_3_discharge_switch
-              - entity: switch.bms_3_balance_switch
             title: BMS 3
-  - title: Control
-    cards:
-      - type: entity-filter
-        entities:
-          - entity: select.canbus_1_yambms_name
-            name: CANBUS YamBMS name
-          - entity: select.canbus_1_yambms_protocol
-            name: CANBUS YamBMS protocol
-          - entity: select.rs485_1_yambms_protocol
-            name: RS485 YamBMS protocol
-        conditions:
-          - condition: state
-            state_not: unavailable
-        card:
-          title: YamBMS - Inverter Comm. Protocol
-      - type: entities
-        entities:
-          - entity: switch.yambms_demo_yambms_1_charge_enabled
-            name: YamBMS 1 Charge enabled
-          - entity: switch.yambms_demo_yambms_1_discharge_enabled
-            name: YamBMS 1 Discharge enabled
-          - entity: binary_sensor.yambms_demo_yambms_1_bms_charging_allowed
-            name: YamBMS 1 BMS Charging allowed
-          - entity: binary_sensor.yambms_demo_yambms_1_bms_discharging_allowed
-            name: YamBMS 1 BMS Discharging allowed
-        title: YamBMS - Charge / Discharge switch
-      - type: entities
-        entities:
-          - entity: switch.yambms_demo_yambms_1_automatic_charge_voltage
-            name: Automatic Charge Voltage
-          - entity: number.yambms_demo_yambms_1_auto_cvl_boost_charge_v
-            name: Auto CVL Boost Charge V.
-        title: YamBMS - Auto CVL
-      - type: entities
-        entities:
-          - entity: sensor.yambms_demo_yambms_1_charging_status
-            name: Charging Status
-          - entity: sensor.yambms_demo_yambms_1_charging_instruction
-            name: Charging Instruction
-          - entity: switch.yambms_demo_yambms_1_float_charge_enabled
-            name: Float charge enabled
-          - entity: switch.yambms_demo_yambms_1_eoc_timer_enabled
-            name: EOC timer enabled
-          - entity: number.yambms_demo_yambms_1_bulk_voltage
-            name: Bulk voltage
-          - entity: number.yambms_demo_yambms_1_float_voltage
-            name: Float voltage
-          - entity: number.yambms_demo_yambms_1_inverter_offset_v
-            name: Inverter Offset V.
-        title: YamBMS - Charging Settings
-      - type: entities
-        entities:
-          - entity: switch.yambms_demo_yambms_1_automatic_charge_current
-            name: Automatic Charge Current
-          - entity: switch.yambms_demo_yambms_1_automatic_discharge_current
-            name: Automatic Discharge Current
-        title: YamBMS - Auto CCL / DCL
-      - type: entities
-        entities:
-          - entity: select.yambms_demo_yambms_1_automatic_float_voltage
-            name: Automatic Float Voltage
-          - entity: sensor.yambms_demo_yambms_1_auto_float_voltage
-            name: Auto Float Voltage
-          - entity: number.yambms_demo_yambms_1_auto_float_update_interval
-            name: Update Interval
-          - entity: number.yambms_demo_yambms_1_auto_float_voltage_step
-            name: Voltage Step
-        title: YamBMS - Auto Float
-      - type: entities
-        entities:
-          - entity: switch.yambms_demo_yambms_1_automatic_eoc_current
-            name: Automatic EOC Current
-          - entity: sensor.yambms_demo_yambms_1_auto_eoc_status
-            name: Status
-          - entity: sensor.yambms_demo_yambms_1_auto_eoc_current
-            name: Required Current
-          - entity: number.yambms_demo_yambms_1_auto_eoc_target_hour
-            name: Target hour
-          - entity: number.yambms_demo_yambms_1_auto_eoc_target_minute
-            name: Target minute
-          - entity: number.yambms_demo_yambms_1_auto_eoc_correction
-            name: Current Correction
-          - entity: number.yambms_demo_yambms_1_auto_eoc_capacity_modifier
-            name: Capacity Modifier
-          - entity: number.yambms_demo_yambms_1_auto_eoc_increase_stop_hours
-            name: Stop hours
-          - entity: number.yambms_demo_yambms_1_auto_eoc_increase_stop_soc
-            name: Stop SoC
-        title: YamBMS - Auto EOC
-      - type: entities
-        entities:
-          - entity: number.yambms_demo_yambms_1_rebulk_soc
-            name: Rebulk SoC
-          - entity: number.yambms_demo_yambms_1_rebulk_v
-            name: Rebulk V.
-          - entity: switch.yambms_demo_yambms_1_force_bulk_top_bal
-            name: Force Bulk (top bal)
-        title: YamBMS - ReBulk
-      - type: entities
-        entities:
-          - entity: number.yambms_demo_yambms_1_max_requested_charge_current
-            name: Max charge current
-          - entity: number.yambms_demo_yambms_1_max_requested_discharge_current
-            name: Max discharge current
-          - entity: switch.yambms_demo_yambms_1_temperature_based_current_limitation
-            name: Temperature-based current limitation
-          - entity: sensor.yambms_demo_yambms_1_ccl_derating_reason
-            name: CCL Derating Reason
-          - entity: sensor.yambms_demo_yambms_1_dcl_derating_reason
-            name: DCL Derating Reason
-        title: YamBMS - Max requested current
-      - type: entities
-        entities:
-          - entity: switch.yambms_demo_yambms_1_request_force_charge
-            name: Request force charge
-          - entity: number.yambms_demo_yambms_1_request_force_charge_start_soc
-            name: Force charge Start SoC
-          - entity: number.yambms_demo_yambms_1_request_force_charge_stop_soc
-            name: Force charge Stop SoC
-          - entity: binary_sensor.yambms_demo_yambms_1_requested_force_charge
-            name: Requested Force Charge
-        title: YamBMS - Request force charge
-      - type: entities
-        entities:
-          - entity: sensor.yambms_demo_yambms_1_requested_charge_voltage
-            name: Requested Charge Voltage
-          - entity: sensor.yambms_demo_yambms_1_requested_discharge_voltage
-            name: Requested Discharge Voltage
-          - entity: sensor.yambms_demo_yambms_1_requested_charge_current
-            name: Requested Charge Current
-          - entity: sensor.yambms_demo_yambms_1_requested_discharge_current
-            name: Requested Discharge Current
-        title: YamBMS - Requested Values
-      - type: entities
-        entities:
-          - entity: sensor.yambms_demo_yambms_1_last_complete_charge
-            name: Last Complete Charge
-          - entity: binary_sensor.yambms_demo_board_online_status
-            name: Board Online Status
-          - entity: sensor.yambms_demo_board_uptime
-            name: Board Uptime
-          - entity: sensor.yambms_demo_board_esphome_version
-            name: Board ESPHome version
-          - entity: button.yambms_demo_board_restart
-            name: Board Restart
-        title: YamBMS - Diagnostic
-      - type: entity-filter
-        entities:
-          - entity: binary_sensor.canbus_1_status
-            name: CANBUS Status
-          - entity: switch.canbus_1_inverter_heartbeat_monitoring
-            name: CANBUS Inverter Heartbeat Monitoring
-          - entity: sensor.canbus_1_inverter_heartbeat
-            name: CANBUS Inverter Heartbeat
-          - entity: binary_sensor.rs485_1_status
-            name: RS485 Status
-          - entity: switch.rs485_1_inverter_heartbeat_monitoring
-            name: RS485 Inverter Heartbeat Monitoring
-          - entity: sensor.rs485_1_inverter_heartbeat
-            name: RS485 Inverter Heartbeat
-        conditions:
-          - condition: state
-            state_not: unavailable
-        card:
-          title: YamBMS - Inverter Status & Heartbeat
-      - type: entity-filter
-        entities:
-          - entity: sensor.yambms_demo_board_debug_free_psram_percent
-            name: Debug Free PSRAM (%)
-          - entity: sensor.yambms_demo_board_debug_free_psram
-            name: Debug Free PSRAM
-          - entity: sensor.yambms_demo_board_debug_heap_free_percent
-            name: Debug Heap free (%)
-          - entity: sensor.yambms_demo_board_debug_heap_free
-            name: Debug Heap free
-          - entity: sensor.yambms_demo_board_debug_heap_max_block_percent
-            name: Debug Heap max block (%)
-          - entity: sensor.yambms_demo_board_debug_heap_max_block
-            name: Debug Heap max block
-          - entity: sensor.yambms_demo_board_debug_loop_time
-            name: Debug Loop time
-          - entity: sensor.yambms_demo_board_uptime
-            name: Board Uptime
-          - entity: sensor.yambms_demo_board_esphome_version
-            name: Board ESPHome version
-          - entity: sensor.yambms_demo_board_debug_reset_reason
-            name: Debug Reset reason
-        conditions:
-          - condition: state
-            state_not: unavailable
-        card:
-          title: YamBMS - DEBUG
+          - type: entity-filter
+            entities:
+              - entity: switch.bms_1_demo_charge_simulation
+                name: BMS 1 => Run charge simulation
+              - entity: switch.bms_2_demo_charge_simulation
+                name: BMS 2 => Run charge simulation
+              - entity: switch.bms_3_demo_charge_simulation
+                name: BMS 3 => Run charge simulation
+            conditions:
+              - condition: state
+                state_not: unavailable
+            card:
+              title: DEMO
+  - title: Settings
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        column_span: 1
+        cards:
+          - type: entity-filter
+            entities:
+              - entity: select.yambms_demo_canbus_1_inverter_brand
+                name: CANBUS 1 Inverter brand
+              - entity: select.yambms_demo_canbus_1_protocol
+                name: CANBUS 1 Protocol
+              - entity: select.yambms_demo_canbus_2_inverter_brand
+                name: CANBUS 2 Inverter brand
+              - entity: select.yambms_demo_canbus_2_protocol
+                name: CANBUS 2 Protocol
+              - entity: select.yambms_demo_canbus_3_inverter_brand
+                name: CANBUS 3 Inverter brand
+              - entity: select.yambms_demo_canbus_3_protocol
+                name: CANBUS 3 Protocol
+              - entity: select.yambms_demo_rs485_1_inverter_brand
+                name: RS485 1 Inverter brand
+              - entity: select.yambms_demo_rs485_1_protocol
+                name: RS485 1 Protocol
+              - entity: select.yambms_demo_rs485_2_inverter_brand
+                name: RS485 2 Inverter brand
+              - entity: select.yambms_demo_rs485_2_protocol
+                name: RS485 2 Protocol
+              - entity: select.yambms_demo_rs485_3_inverter_brand
+                name: RS485 3 Inverter brand
+              - entity: select.yambms_demo_rs485_3_protocol
+                name: RS485 3 Protocol
+            conditions:
+              - condition: state
+                state_not: unavailable
+            card:
+              title: YamBMS - Inverter protocol
+          - type: markdown
+            title: YamBMS - Inverter active protocol
+            content: |-
+              {% set links = [
+                ('CANBUS 1', 'sensor.yambms_demo_canbus_1_inverter_link_protocol', 'binary_sensor.yambms_demo_canbus_1_status'),
+                ('CANBUS 2', 'sensor.yambms_demo_canbus_2_inverter_link_protocol', 'binary_sensor.yambms_demo_canbus_2_status'),
+                ('CANBUS 3', 'sensor.yambms_demo_canbus_3_inverter_link_protocol', 'binary_sensor.yambms_demo_canbus_3_status'),
+                ('RS485 1', 'sensor.yambms_demo_rs485_1_inverter_link_protocol', 'binary_sensor.yambms_demo_rs485_1_status'),
+                ('RS485 2', 'sensor.yambms_demo_rs485_2_inverter_link_protocol', 'binary_sensor.yambms_demo_rs485_2_status'),
+                ('RS485 3', 'sensor.yambms_demo_rs485_3_inverter_link_protocol', 'binary_sensor.yambms_demo_rs485_3_status') ] %}
+              {%- for label, e, s in links %}
+              {%- set p = states(e) %}
+              {%- if p not in ['unknown', 'unavailable'] %}
+              {%- set m = states(e | replace('inverter_link_protocol', 'inverter_battery_mode')) %}
+              {%- set n = states(e | replace('inverter_link_protocol', 'note')) %}
+              {%- set st = states(s) %}
+              {%- set link = label ~ (' - ON' if st == 'on' else (' - OFF' if st == 'off' else '')) %}
+              
+              **{{ link }} :**
+              * {{ p }}
+              {%- if m not in ['unknown', 'unavailable', ''] %}
+              {%- if m == 'See inverter manual' %}
+              * {{ m }}
+              {%- else %}
+              * Set your inverter battery mode to **{{ m }}**
+              {%- endif %}
+              {%- endif %}
+              {%- if n not in ['unknown', 'unavailable', ''] %}
+              * {{ n }}
+              {%- endif %}
+              {%- endif %}
+              {%- endfor %}
+          - type: entities
+            entities:
+              - entity: switch.yambms_demo_charge_enabled
+                name: Charge enabled
+              - entity: switch.yambms_demo_discharge_enabled
+                name: Discharge enabled
+              - entity: binary_sensor.yambms_demo_charging_allowed
+                name: Charging allowed
+              - entity: binary_sensor.yambms_demo_discharging_allowed
+                name: Discharging allowed
+            title: YamBMS - Charge / Discharge switch
+            show_header_toggle: false
+          - type: entities
+            entities:
+              - entity: switch.yambms_demo_request_force_charge
+                name:
+                  type: entity
+              - entity: number.yambms_demo_request_force_charge_start_soc
+                name: Start SoC
+              - entity: number.yambms_demo_request_force_charge_stop_soc
+                name: Stop SoC
+              - entity: binary_sensor.yambms_demo_requested_force_charge
+                name:
+                  type: entity
+              - type: weblink
+                url: >-
+                  https://github.com/Sleeper85/esphome-yambms/blob/main/documents/README/YamBMS_functions.md#request-force-charge
+                name: README
+                icon: mdi:book-open-variant
+            title: YamBMS - Request force charge
+      - type: grid
+        column_span: 1
+        cards:
+          - type: entities
+            entities:
+              - entity: sensor.yambms_demo_charging_status
+                name:
+                  type: entity
+              - entity: sensor.yambms_demo_charging_instruction
+                name:
+                  type: entity
+              - entity: switch.yambms_demo_float_charge_enabled
+                name:
+                  type: entity
+              - entity: switch.yambms_demo_eoc_timer_enabled
+                name:
+                  type: entity
+              - entity: number.yambms_demo_bulk_voltage
+                name:
+                  type: entity
+              - entity: number.yambms_demo_float_voltage
+                name:
+                  type: entity
+              - entity: number.yambms_demo_charger_offset_v
+                name:
+                  type: entity
+              - entity: select.yambms_demo_cut_off_cell_voltage
+                name:
+                  type: entity
+              - type: weblink
+                url: >-
+                  https://github.com/Sleeper85/esphome-yambms/blob/main/documents/README/YamBMS_functions.md#charging-settings
+                name: README
+                icon: mdi:book-open-variant
+            title: YamBMS - Charging Settings
+            show_header_toggle: false
+          - type: entities
+            entities:
+              - entity: sensor.yambms_demo_requested_charge_voltage
+                name: Requested Charge Voltage
+              - entity: sensor.yambms_demo_requested_discharge_voltage
+                name: Requested Discharge Voltage
+              - entity: sensor.yambms_demo_requested_charge_current
+                name: Requested Charge Current
+              - entity: sensor.yambms_demo_requested_discharge_current
+                name: Requested Discharge Current
+              - type: weblink
+                url: >-
+                  https://github.com/Sleeper85/esphome-yambms/blob/main/documents/README/YamBMS_functions.md#requested-values
+                name: README
+                icon: mdi:book-open-variant
+            title: YamBMS - Requested Values
+      - type: grid
+        column_span: 1
+        cards:
+          - type: entities
+            entities:
+              - entity: number.yambms_demo_max_requested_charge_current
+                name: Max charge current
+              - entity: number.yambms_demo_max_requested_discharge_current
+                name: Max discharge current
+              - entity: number.yambms_demo_max_charge_c_rate
+                name:
+                  type: entity
+              - entity: number.yambms_demo_max_discharge_c_rate
+                name:
+                  type: entity
+              - entity: switch.yambms_demo_temperature_based_current_limitation
+                name:
+                  type: entity
+              - entity: sensor.yambms_demo_ccl_derating_reason
+                name:
+                  type: entity
+              - entity: sensor.yambms_demo_dcl_derating_reason
+                name:
+                  type: entity
+              - type: weblink
+                url: >-
+                  https://github.com/Sleeper85/esphome-yambms/blob/main/documents/README/YamBMS_functions.md#max-requested-current
+                name: README
+                icon: mdi:book-open-variant
+            title: YamBMS - Max requested current
+          - type: entities
+            entities:
+              - entity: number.yambms_demo_rebulk_soc
+                name:
+                  type: entity
+              - entity: number.yambms_demo_rebulk_v
+                name:
+                  type: entity
+              - entity: number.yambms_demo_rebulk_days
+                name:
+                  type: entity
+              - entity: switch.yambms_demo_force_bulk
+                name:
+                  type: entity
+              - type: weblink
+                url: >-
+                  https://github.com/Sleeper85/esphome-yambms/blob/main/documents/README/YamBMS_functions.md#rebulk
+                name: README
+                icon: mdi:book-open-variant
+            title: YamBMS - ReBulk
+  - title: Auto Functions
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        column_span: 1
+        cards:
+          - type: entities
+            entities:
+              - entity: switch.yambms_demo_automatic_charge_voltage
+                name: Automatic Charge Voltage
+              - entity: number.yambms_demo_auto_cvl_boost_charge_v
+                name: Auto CVL Boost Charge V.
+              - type: weblink
+                url: >-
+                  https://github.com/Sleeper85/esphome-yambms/blob/main/documents/README/YamBMS_functions.md#auto-cvl
+                name: README
+                icon: mdi:book-open-variant
+            title: YamBMS - Auto CVL
+          - type: entities
+            entities:
+              - entity: select.yambms_demo_automatic_float_voltage
+                name: Automatic Float Voltage
+              - entity: sensor.yambms_demo_auto_float_voltage
+                name: Auto Float Voltage
+              - entity: number.yambms_demo_auto_float_update_interval
+                name: Update Interval
+              - entity: number.yambms_demo_auto_float_voltage_step
+                name: Voltage Step
+              - type: weblink
+                url: >-
+                  https://github.com/Sleeper85/esphome-yambms/blob/main/documents/README/YamBMS_functions.md#auto-float-voltage
+                name: README
+                icon: mdi:book-open-variant
+            title: YamBMS - Auto Float Voltage
+      - type: grid
+        column_span: 1
+        cards:
+          - type: entities
+            entities:
+              - entity: switch.yambms_demo_automatic_charge_current
+                name: Automatic Charge Current
+              - entity: switch.yambms_demo_automatic_discharge_current
+                name: Automatic Discharge Current
+              - type: weblink
+                url: >-
+                  https://github.com/Sleeper85/esphome-yambms/blob/main/documents/README/YamBMS_functions.md#auto-ccl--dcl
+                name: README
+                icon: mdi:book-open-variant
+            title: YamBMS - Auto CCL / DCL
+            show_header_toggle: false
+          - type: entities
+            title: Auto CCL - Current Taper
+            show_header_toggle: false
+            entities:
+              - entity: switch.yambms_demo_auto_ccl_current_taper
+                name: Current Taper
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_auto_ccl_current_taper
+                    state: "on"
+                row:
+                  entity: number.yambms_demo_auto_ccl_ct_knee_voltage
+                  name: Knee Voltage
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_auto_ccl_current_taper
+                    state: "on"
+                row:
+                  entity: number.yambms_demo_auto_ccl_ct_knee_c_rate
+                  name: Knee C-Rate
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_auto_ccl_current_taper
+                    state: "on"
+                row:
+                  entity: sensor.yambms_demo_auto_ccl_ct_knee_amps
+                  name: Knee Amps
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_auto_ccl_current_taper
+                    state: "on"
+                row:
+                  entity: number.yambms_demo_auto_ccl_ct_bulk_c_rate
+                  name: Bulk C-Rate
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_auto_ccl_current_taper
+                    state: "on"
+                row:
+                  entity: sensor.yambms_demo_auto_ccl_ct_bulk_amps
+                  name: Bulk Amps
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_auto_ccl_current_taper
+                    state: "on"
+                row:
+                  entity: number.yambms_demo_auto_ccl_ct_balance_current
+                  name: Balance Current
+              - type: weblink
+                url: >-
+                  https://github.com/Sleeper85/esphome-yambms/blob/main/documents/README/YamBMS_functions.md#auto-ccl-current-taper
+                name: README
+                icon: mdi:book-open-variant
+      - type: grid
+        column_span: 1
+        cards:
+          - type: entities
+            entities:
+              - entity: switch.yambms_demo_automatic_soc_limit
+                name: Automatic SoC Limit
+              - entity: number.yambms_demo_auto_soc_limit
+                name: SoC Limit
+              - entity: number.yambms_demo_auto_soc_limit_hysteresis
+                name: SoC Limit Hysteresis
+              - entity: select.yambms_demo_auto_soc_limit_mode
+                name: Auto SoC Limit Mode
+              - entity: sensor.yambms_demo_auto_soc_limit_status
+                name: Auto SoC Limit Status
+              - type: weblink
+                url: >-
+                  https://github.com/Sleeper85/esphome-yambms/blob/main/documents/README/YamBMS_functions.md#auto-soc-limit
+                name: README
+                icon: mdi:book-open-variant
+            title: YamBMS - Auto SoC Limit
+          - type: entities
+            entities:
+              - entity: switch.yambms_demo_automatic_eoc_current
+                name: Automatic EOC Current
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_automatic_eoc_current
+                    state: "on"
+                row:
+                  entity: sensor.yambms_demo_auto_eoc_status
+                  name: Status
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_automatic_eoc_current
+                    state: "on"
+                row:
+                  entity: sensor.yambms_demo_auto_eoc_current
+                  name: Required Current
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_automatic_eoc_current
+                    state: "on"
+                row:
+                  entity: number.yambms_demo_auto_eoc_start_hour
+                  name: Start hour
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_automatic_eoc_current
+                    state: "on"
+                row:
+                  entity: number.yambms_demo_auto_eoc_start_minute
+                  name: Start minute
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_automatic_eoc_current
+                    state: "on"
+                row:
+                  entity: number.yambms_demo_auto_eoc_target_hour
+                  name: Target hour
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_automatic_eoc_current
+                    state: "on"
+                row:
+                  entity: number.yambms_demo_auto_eoc_target_minute
+                  name: Target minute
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_automatic_eoc_current
+                    state: "on"
+                row:
+                  entity: number.yambms_demo_auto_eoc_correction
+                  name: Current Correction
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_automatic_eoc_current
+                    state: "on"
+                row:
+                  entity: number.yambms_demo_auto_eoc_capacity_modifier
+                  name: Capacity Modifier
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_automatic_eoc_current
+                    state: "on"
+                row:
+                  entity: number.yambms_demo_auto_eoc_increase_stop_hours
+                  name: Stop hours
+              - type: conditional
+                conditions:
+                  - entity: switch.yambms_demo_automatic_eoc_current
+                    state: "on"
+                row:
+                  entity: number.yambms_demo_auto_eoc_increase_stop_soc
+                  name: Stop SoC
+              - type: weblink
+                url: >-
+                  https://github.com/Sleeper85/esphome-yambms/blob/main/documents/README/YamBMS_functions.md#auto-eoc
+                name: README
+                icon: mdi:book-open-variant
+            title: YamBMS - Auto EOC
+  - title: Diagnostic
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        column_span: 1
+        cards:
+          - type: markdown
+            content: |-
+              {%- set raw = states('sensor.yambms_demo_board_system_fault_data') %}
+              {%- set names = ['API / MQTT', 'BMS', 'CAN->INV', 'RS485->INV', 'Shunt', 'Balancer', 'Network', 'Aux 1', 'Cat 8', 'Cat 9', 'Cat 10', 'Cat 11', 'Cat 12', 'Cat 13', 'Cat 14', 'Cat 15'] %}
+              {%- if raw in ['unknown', 'unavailable', 'none', ''] %}
+              Initializing...
+              {%- else %}
+              {%- set data = raw | from_json %}
+              | Component | Instance status |
+              | :--- | :--- |
+              {%- for cat_idx in range(0, 16) %}
+              {%- if data | count > cat_idx and data[cat_idx] | count > 0 %}
+              {%- set ns = namespace(visual='') %}
+              {%- for inst in data[cat_idx] %}
+              {%- set icon = '❌' if inst == 1 else ('✅' if inst == 0 else '➖') %}
+              {%- set ns.visual = ns.visual ~ icon ~ ' ' %}
+              {%- endfor %}
+              | {{ names[cat_idx] }} | {{ ns.visual }} |
+              {%- endif %}
+              {%- endfor %}
+              {%- endif %}
+            title: 🚨 YamBMS - Fault status
+          - type: markdown
+            content: |-
+              {% set on = '<font color="#4CAF50"><b>ON</b></font>' %}
+              {% set off = '<font color="#9e9e9e">OFF</font>' %}
+              <table>
+                <tr>
+                  <td>CCL Derating Reason</td>
+                  <td>{% set v = states('sensor.yambms_demo_ccl_derating_reason') %}{% if v == 'No Derating' %}<font color="#4CAF50">{{ v }}</font>{% else %}<font color="#FFC107">{{ v }}</font>{% endif %} — {{ states('sensor.yambms_demo_requested_charge_current')|float|round }} A</td>
+                </tr>
+                <tr>
+                  <td>DCL Derating Reason</td>
+                  <td>{% set v = states('sensor.yambms_demo_dcl_derating_reason') %}{% if v == 'No Derating' %}<font color="#4CAF50">{{ v }}</font>{% else %}<font color="#FFC107">{{ v }}</font>{% endif %} — {{ states('sensor.yambms_demo_requested_discharge_current')|float|round }} A</td>
+                </tr>
+                {% if is_state('switch.yambms_demo_temperature_based_current_limitation','on') %}
+                <tr>
+                  <td>Temp. Based Current Limit</td>
+                  <td>{{ on }}</td>
+                </tr>
+                {% endif %}
+                {% if is_state('switch.yambms_demo_automatic_charge_voltage','on') %}
+                <tr>
+                  <td>Automatic Charge Voltage</td>
+                  <td>{{ on }}</td>
+                </tr>
+                {% endif %}
+                {% if is_state('switch.yambms_demo_automatic_charge_current','on') %}
+                <tr>
+                  <td>Automatic Charge Current</td>
+                  <td>{{ on }}</td>
+                </tr>
+                {% endif %}
+                {% if is_state('switch.yambms_demo_automatic_discharge_current','on') %}
+                <tr>
+                  <td>Automatic Discharge Current</td>
+                  <td>{{ on }}</td>
+                </tr>
+                {% endif %}
+                {% if is_state('switch.yambms_demo_automatic_eoc_current','on') %}
+                <tr>
+                  <td>Automatic EOC Current</td>
+                  <td>{% set eoc_status = states('sensor.yambms_demo_auto_eoc_status') %}{% set eoc_val %}{{ states('number.yambms_demo_auto_eoc_start_hour') | int }}:{{ '%02d' % (states('number.yambms_demo_auto_eoc_start_minute') | int) }}–{{ states('number.yambms_demo_auto_eoc_target_hour') | int }}:{{ '%02d' % (states('number.yambms_demo_auto_eoc_target_minute') | int) }} — {{ eoc_status }}{% endset %}{% if eoc_status.startswith('Stop:') %}<font color="#FFC107">{{ eoc_val }}</font>{% elif eoc_status.startswith('Run') %}<font color="#4CAF50">{{ eoc_val }}</font>{% else %}{{ eoc_val }}{% endif %}</td>
+                </tr>
+                {% endif %}
+                {% if is_state('switch.yambms_demo_automatic_soc_limit','on') %}
+                <tr>
+                  <td>Automatic SoC Limit</td>
+                  <td>{% set soc_status = states('sensor.yambms_demo_auto_soc_limit_status') %}{% if soc_status.startswith('Stop:') %}<font color="#FFC107">{{ states('number.yambms_demo_auto_soc_limit') }} % — {{ soc_status }}</font>{% elif soc_status == 'Run' %}<font color="#4CAF50">{{ states('number.yambms_demo_auto_soc_limit') }} % — {{ soc_status }}</font>{% else %}{{ states('number.yambms_demo_auto_soc_limit') }} % — {{ soc_status }}{% endif %}</td>
+                </tr>
+                {% endif %}
+                {% set rebulk_days = states('number.yambms_demo_rebulk_days') | int %}
+                {% if rebulk_days != 0 %}
+                <tr>
+                  <td>Rebulk Days</td>
+                  <td>{% set last = strptime(states('sensor.yambms_demo_last_complete_charge') | trim, '%H:%M %d %b %Y') %}{% set remaining = (last.date() + timedelta(days=rebulk_days) - now().date()).days %}{{ rebulk_days }} days — {% if remaining < 0 %}<font color="#F44336">{{ remaining | abs }} overdue</font>{% elif remaining == 0 %}<font color="#F44336">{{ remaining }} remaining</font>{% elif remaining <= 2 %}<font color="#FFC107">{{ remaining }} remaining</font>{% else %}<font color="#4CAF50">{{ remaining }} remaining</font>{% endif %}</td>
+                </tr>
+                {% endif %}
+                <tr>
+                  <td>Rebulk SoC</td>
+                  <td>{{ states('number.yambms_demo_rebulk_soc')|float|round }} %</td>
+                </tr>
+                <tr>
+                  <td>Rebulk Voltage</td>
+                  <td>{{ states('number.yambms_demo_rebulk_v')|float|round(2) }} V</td>
+                </tr>
+                </table>
+          - type: markdown
+            content: |2
+                <table>
+                <tr>
+                  <td>Node ID hash</td>
+                  <td>{{ states('sensor.yambms_demo_board_node_id_hash') }}</td>
+                </tr>
+                <tr>
+                  <td>MAC address</td>
+                  <td>{{ states('sensor.yambms_demo_board_mac_address') }}</td>
+                </tr>
+                <tr>
+                  <td>IP address</td>
+                  <td>{{ states('sensor.yambms_demo_board_ip_address') }}</td>
+                </tr>
+                </table>
+            title: 🌐 YamBMS - Network
+      - type: grid
+        column_span: 1
+        cards:
+          - type: markdown
+            title: 🔍 YamBMS - Diagnostic
+            content: |2
+                <table>
+                <tr>
+                  <td>Chip</td>
+                  <td>{% set info = states('sensor.yambms_demo_board_debug_device_info') %}{% if info not in ['unknown', 'unavailable', ''] and '|' in info %}{{ info.split('|')[1].split('Features:')[0].replace('Chip:', '').strip() }}{% else %}{{ info }}{% endif %}</td>
+                </tr>
+                <tr>
+                  <td>Board</td>
+                  <td>{{ states('sensor.yambms_demo_board_board_name') }}</td>
+                </tr>
+                <tr>
+                  <td>Board Uptime</td>
+                  <td>{{ states('sensor.yambms_demo_board_uptime') }}</td>
+                </tr>
+                <tr>
+                  <td>Entities</td>
+                  <td>{{ integration_entities(config_entry_attr(config_entry_id('sensor.yambms_demo_board_uptime'), 'title')) | count }}</td>
+                </tr>
+                <tr>
+                  <td>PSRAM</td>
+                  <td>{% set psram = states('sensor.yambms_demo_board_debug_free_psram') %}{% if psram|float(0) > 0 %}<font color="#4CAF50">Active — {{ states('sensor.yambms_demo_board_debug_free_psram_percent')|float|round }} % free</font>{% else %}Not active{% endif %}</td>
+                </tr>
+                <tr>
+                  <td>Debug Free PSRAM (%)</td>
+                  <td>{{ states('sensor.yambms_demo_board_debug_free_psram_percent')|float(0)|round }} %</td>
+                </tr>
+                <tr>
+                  <td>Debug Free PSRAM</td>
+                  <td>{{ states('sensor.yambms_demo_board_debug_free_psram')|float(0)|round }} B</td>
+                </tr>
+                <tr>
+                  <td>Debug Heap free (%)</td>
+                  <td>{{ states('sensor.yambms_demo_board_debug_heap_free_percent')|float(0)|round }} %</td>
+                </tr>
+                <tr>
+                  <td>Debug Heap free</td>
+                  <td>{{ states('sensor.yambms_demo_board_debug_heap_free')|float(0)|round }} B</td>
+                </tr>
+                <tr>
+                  <td>Debug Heap max block (%)</td>
+                  <td>{{ states('sensor.yambms_demo_board_debug_heap_max_block_percent')|float(0)|round }} %</td>
+                </tr>
+                <tr>
+                  <td>Debug Heap max block</td>
+                  <td>{{ states('sensor.yambms_demo_board_debug_heap_max_block')|float(0)|round }} B</td>
+                </tr>
+                <tr>
+                  <td>Debug Loop time</td>
+                  <td>{{ states('sensor.yambms_demo_board_debug_loop_time')|float(0)|round }} ms</td>
+                </tr>
+                <tr>
+                  <td>Debug Reset reason</td>
+                  <td>{{ states('sensor.yambms_demo_board_debug_reset_reason') }}</td>
+                </tr>
+                <tr>
+                  <td>YamBMS Running version</td>
+                  <td>{{ states('sensor.yambms_demo_running_version') }}</td>
+                </tr>
+                <tr>
+                  <td>YamBMS Last version</td>
+                  <td>{{ states('sensor.yambms_demo_last_version') }}</td>
+                </tr>
+                <tr>
+                  <td>ESPHome version</td>
+                  <td>{{ states('sensor.yambms_demo_board_esphome_version')[:9] }}</td>
+                </tr>
+                </table>
+      - type: grid
+        column_span: 1
+        cards:
+          - type: entity-filter
+            entities:
+              - entity: binary_sensor.yambms_demo_canbus_1_status
+                name: CANBUS Status
+              - entity: switch.yambms_demo_canbus_1_inverter_heartbeat_monitoring
+                name: CANBUS Inverter Heartbeat Monitoring
+              - entity: sensor.yambms_demo_canbus_1_inverter_heartbeat
+                name: CANBUS Inverter Heartbeat
+              - entity: binary_sensor.yambms_demo_rs485_1_status
+                name: RS485 Status
+              - entity: switch.yambms_demo_rs485_1_inverter_heartbeat_monitoring
+                name: RS485 Inverter Heartbeat Monitoring
+              - entity: sensor.yambms_demo_rs485_1_inverter_heartbeat
+                name: RS485 Inverter Heartbeat
+            conditions:
+              - condition: state
+                state_not: unavailable
+            card:
+              title: 💓 YamBMS - Inverter Status & Heartbeat
+          - type: entities
+            entities:
+              - entity: button.yambms_demo_board_restart
+                name: Board Restart
+            show_header_toggle: false
   - title: BMS
     type: sections
     max_columns: 3
@@ -484,11 +907,12 @@ views:
               - type: markdown
                 content: >-
                   <center>Balance : <b> {% if
-                  states('switch.bms_1_balance_switch', rounded=True) == 'on' %}
-                  <font color=#41CD52>{{ states('switch.bms_1_balance_switch',
-                  rounded=True) | upper }}</font> {% else %} <font
-                  color=#3090C7>{{ states('switch.bms_1_balance_switch',
-                  rounded=True) | upper }}</font> {% endif %}
+                  states('binary_sensor.bms_1_balancing', rounded=True) == 'on'
+                  %} <font color=#41CD52>{{
+                  states('binary_sensor.bms_1_balancing', rounded=True) | upper
+                  }}</font> {% else %} <font color=#3090C7>{{
+                  states('binary_sensor.bms_1_balancing', rounded=True) | upper
+                  }}</font> {% endif %}
               - type: markdown
                 content: >-
                   <center><b><font color=#41CD52 size=4>{{
@@ -518,26 +942,32 @@ views:
                   %</font></font>
               - type: markdown
                 content: >-
-                  <center> Battery Capacity :&nbsp;&nbsp;<font color=#41CD52>{{
-                  states('sensor.bms_1_battery_capacity', rounded=True) }}
-                  Ah</font><br> Cycle Capacity :&nbsp;&nbsp;<font
-                  color=#41CD52>12532 Ah</font><br> Ave. Cell Vol.
-                  :&nbsp;&nbsp;<font color=#41CD52>3.329 V</font><br> Balance
-                  Cur. :&nbsp;&nbsp;<font color=#41CD52>0.00 A</font><br> Max
-                  temp. :&nbsp;&nbsp;<font color=#41CD52>{{
-                  states('number.bms_1_max_temperature', rounded=True) }}
-                  °C</font>
+                  <center>
+                  Battery Capacity :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_1_battery_capacity', rounded=True) }} Ah</font><br>
+                  Cycle Capacity :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ (states('sensor.bms_1_battery_capacity') | float(0) * states('sensor.bms_1_charging_cycles') | float(0)) | round(0) }} Ah</font><br>
+                  Ave. Cell Vol. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ (((states('sensor.bms_1_min_cell_voltage') | float(0)) +
+                  (states('sensor.bms_1_max_cell_voltage') | float(0))) / 2) | round(3) }} V</font><br>
+                  Max Cell Vol. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_1_max_cell_voltage', rounded=True) }} V</font><br>
+                  Max temp. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_1_max_temperature', rounded=True) }} °C</font>
               - type: markdown
                 content: >-
-                  <center> Remain Capacity :&nbsp;&nbsp;<font color=#41CD52>{{
-                  states('sensor.bms_1_battery_capacity_remaining',
-                  rounded=True) }} Ah</font><br> Cycle Count :&nbsp;&nbsp;<font
-                  color=#41CD52> {{ states('sensor.bms_1_charging_cycles',
-                  rounded=True) }}</font><br> Delta Cell Vol. :&nbsp;&nbsp;<font
-                  color=#41CD52>0.007 V</font><br> MOS temp. :&nbsp;&nbsp;<font
-                  color=#41CD52>25.6 °C</font><br> Min temp. :&nbsp;&nbsp;<font
-                  color=#41CD52>{{ states('number.bms_1_min_temperature',
-                  rounded=True) }} °C</font>
+                  <center>
+                  Remain Capacity :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_1_battery_capacity_remaining', rounded=True) }} Ah</font><br>
+                  Cycle Count :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_1_charging_cycles', rounded=True) }}</font><br>
+                  Delta Cell Vol. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ ((states('sensor.bms_1_max_cell_voltage') | float(0)) -
+                  (states('sensor.bms_1_min_cell_voltage') | float(0))) | round(3) }} V</font><br>
+                  Min Cell Vol. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_1_min_cell_voltage', rounded=True) }} V</font><br>
+                  Min temp. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_1_min_temperature', rounded=True) }} °C</font>
           - type: grid
             square: false
             columns: 2
@@ -554,16 +984,22 @@ views:
                   11. 3.311 V / 0.050 Ω<br> 12. 3.312 V / 0.050 Ω<br> 13. 3.313
                   V / 0.050 Ω<br> 14. 3.314 V / 0.050 Ω<br> 15. 3.315 V / 0.050
                   Ω<br> 16. 3.316 V / 0.050 Ω<br> </center>
-          - type: entities
+          - type: entity-filter
             entities:
               - entity: switch.bms_1_online_status_switch
               - entity: switch.bms_1_charge_switch
               - entity: switch.bms_1_discharge_switch
-              - entity: switch.bms_1_balance_switch
-              - entity: number.bms_1_min_cell_voltage
-              - entity: number.bms_1_max_cell_voltage
-              - entity: number.bms_1_min_temperature
-              - entity: number.bms_1_max_temperature
+              - entity: number.bms_1_battery_capacity_number
+              - entity: number.bms_1_battery_soc_number
+              - entity: number.bms_1_current_number
+              - entity: number.bms_1_min_cell_voltage_number
+              - entity: number.bms_1_max_cell_voltage_number
+              - entity: number.bms_1_min_temperature_number
+              - entity: number.bms_1_max_temperature_number
+              - entity: number.bms_1_yambms_errors_bitmask_number
+            conditions:
+              - condition: state
+                state_not: unavailable
       - type: grid
         column_span: 1
         cards:
@@ -627,11 +1063,12 @@ views:
               - type: markdown
                 content: >-
                   <center>Balance : <b> {% if
-                  states('switch.bms_2_balance_switch', rounded=True) == 'on' %}
-                  <font color=#41CD52>{{ states('switch.bms_2_balance_switch',
-                  rounded=True) | upper }}</font> {% else %} <font
-                  color=#3090C7>{{ states('switch.bms_2_balance_switch',
-                  rounded=True) | upper }}</font> {% endif %}
+                  states('binary_sensor.bms_2_balancing', rounded=True) == 'on'
+                  %} <font color=#41CD52>{{
+                  states('binary_sensor.bms_2_balancing', rounded=True) | upper
+                  }}</font> {% else %} <font color=#3090C7>{{
+                  states('binary_sensor.bms_2_balancing', rounded=True) | upper
+                  }}</font> {% endif %}
               - type: markdown
                 content: >-
                   <center><b><font color=#41CD52 size=4>{{
@@ -661,26 +1098,32 @@ views:
                   %</font></font>
               - type: markdown
                 content: >-
-                  <center> Battery Capacity :&nbsp;&nbsp;<font color=#41CD52>{{
-                  states('sensor.bms_2_battery_capacity', rounded=True) }}
-                  Ah</font><br> Cycle Capacity :&nbsp;&nbsp;<font
-                  color=#41CD52>12532 Ah</font><br> Ave. Cell Vol.
-                  :&nbsp;&nbsp;<font color=#41CD52>3.329 V</font><br> Balance
-                  Cur. :&nbsp;&nbsp;<font color=#41CD52>0.00 A</font><br> Max
-                  temp. :&nbsp;&nbsp;<font color=#41CD52>{{
-                  states('number.bms_2_max_temperature', rounded=True) }}
-                  °C</font>
+                  <center>
+                  Battery Capacity :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_2_battery_capacity', rounded=True) }} Ah</font><br>
+                  Cycle Capacity :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ (states('sensor.bms_2_battery_capacity') | float(0) * states('sensor.bms_2_charging_cycles') | float(0)) | round(0) }} Ah</font><br>
+                  Ave. Cell Vol. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ (((states('sensor.bms_2_min_cell_voltage') | float(0)) +
+                  (states('sensor.bms_2_max_cell_voltage') | float(0))) / 2) | round(3) }} V</font><br>
+                  Max Cell Vol. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_2_max_cell_voltage', rounded=True) }} V</font><br>
+                  Max temp. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_2_max_temperature', rounded=True) }} °C</font>
               - type: markdown
                 content: >-
-                  <center> Remain Capacity :&nbsp;&nbsp;<font color=#41CD52>{{
-                  states('sensor.bms_2_battery_capacity_remaining',
-                  rounded=True) }} Ah</font><br> Cycle Count :&nbsp;&nbsp;<font
-                  color=#41CD52> {{ states('sensor.bms_2_charging_cycles',
-                  rounded=True) }}</font><br> Delta Cell Vol. :&nbsp;&nbsp;<font
-                  color=#41CD52>0.007 V</font><br> MOS temp. :&nbsp;&nbsp;<font
-                  color=#41CD52>25.6 °C</font><br> Min temp. :&nbsp;&nbsp;<font
-                  color=#41CD52>{{ states('number.bms_2_min_temperature',
-                  rounded=True) }} °C</font>
+                  <center>
+                  Remain Capacity :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_2_battery_capacity_remaining', rounded=True) }} Ah</font><br>
+                  Cycle Count :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_2_charging_cycles', rounded=True) }}</font><br>
+                  Delta Cell Vol. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ ((states('sensor.bms_2_max_cell_voltage') | float(0)) -
+                  (states('sensor.bms_2_min_cell_voltage') | float(0))) | round(3) }} V</font><br>
+                  Min Cell Vol. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_2_min_cell_voltage', rounded=True) }} V</font><br>
+                  Min temp. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_2_min_temperature', rounded=True) }} °C</font>
           - type: grid
             square: false
             columns: 2
@@ -697,16 +1140,22 @@ views:
                   11. 3.311 V / 0.050 Ω<br> 12. 3.312 V / 0.050 Ω<br> 13. 3.313
                   V / 0.050 Ω<br> 14. 3.314 V / 0.050 Ω<br> 15. 3.315 V / 0.050
                   Ω<br> 16. 3.316 V / 0.050 Ω<br> </center>
-          - type: entities
+          - type: entity-filter
             entities:
               - entity: switch.bms_2_online_status_switch
               - entity: switch.bms_2_charge_switch
               - entity: switch.bms_2_discharge_switch
-              - entity: switch.bms_2_balance_switch
-              - entity: number.bms_2_min_cell_voltage
-              - entity: number.bms_2_max_cell_voltage
-              - entity: number.bms_2_min_temperature
-              - entity: number.bms_2_max_temperature
+              - entity: number.bms_2_battery_capacity_number
+              - entity: number.bms_2_battery_soc_number
+              - entity: number.bms_2_current_number
+              - entity: number.bms_2_min_cell_voltage_number
+              - entity: number.bms_2_max_cell_voltage_number
+              - entity: number.bms_2_min_temperature_number
+              - entity: number.bms_2_max_temperature_number
+              - entity: number.bms_2_yambms_errors_bitmask_number
+            conditions:
+              - condition: state
+                state_not: unavailable
       - type: grid
         column_span: 1
         cards:
@@ -770,11 +1219,12 @@ views:
               - type: markdown
                 content: >-
                   <center>Balance : <b> {% if
-                  states('switch.bms_3_balance_switch', rounded=True) == 'on' %}
-                  <font color=#41CD52>{{ states('switch.bms_3_balance_switch',
-                  rounded=True) | upper }}</font> {% else %} <font
-                  color=#3090C7>{{ states('switch.bms_3_balance_switch',
-                  rounded=True) | upper }}</font> {% endif %}
+                  states('binary_sensor.bms_3_balancing', rounded=True) == 'on'
+                  %} <font color=#41CD52>{{
+                  states('binary_sensor.bms_3_balancing', rounded=True) | upper
+                  }}</font> {% else %} <font color=#3090C7>{{
+                  states('binary_sensor.bms_3_balancing', rounded=True) | upper
+                  }}</font> {% endif %}
               - type: markdown
                 content: >-
                   <center><b><font color=#41CD52 size=4>{{
@@ -804,26 +1254,32 @@ views:
                   %</font></font>
               - type: markdown
                 content: >-
-                  <center> Battery Capacity :&nbsp;&nbsp;<font color=#41CD52>{{
-                  states('sensor.bms_3_battery_capacity', rounded=True) }}
-                  Ah</font><br> Cycle Capacity :&nbsp;&nbsp;<font
-                  color=#41CD52>12532 Ah</font><br> Ave. Cell Vol.
-                  :&nbsp;&nbsp;<font color=#41CD52>3.329 V</font><br> Balance
-                  Cur. :&nbsp;&nbsp;<font color=#41CD52>0.00 A</font><br> Max
-                  temp. :&nbsp;&nbsp;<font color=#41CD52>{{
-                  states('number.bms_3_max_temperature', rounded=True) }}
-                  °C</font>
+                  <center>
+                  Battery Capacity :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_3_battery_capacity', rounded=True) }} Ah</font><br>
+                  Cycle Capacity :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ (states('sensor.bms_3_battery_capacity') | float(0) * states('sensor.bms_3_charging_cycles') | float(0)) | round(0) }} Ah</font><br>
+                  Ave. Cell Vol. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ (((states('sensor.bms_3_min_cell_voltage') | float(0)) +
+                  (states('sensor.bms_3_max_cell_voltage') | float(0))) / 2) | round(3) }} V</font><br>
+                  Max Cell Vol. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_3_max_cell_voltage', rounded=True) }} V</font><br>
+                  Max temp. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_3_max_temperature', rounded=True) }} °C</font>
               - type: markdown
                 content: >-
-                  <center> Remain Capacity :&nbsp;&nbsp;<font color=#41CD52>{{
-                  states('sensor.bms_3_battery_capacity_remaining',
-                  rounded=True) }} Ah</font><br> Cycle Count :&nbsp;&nbsp;<font
-                  color=#41CD52> {{ states('sensor.bms_3_charging_cycles',
-                  rounded=True) }}</font><br> Delta Cell Vol. :&nbsp;&nbsp;<font
-                  color=#41CD52>0.007 V</font><br> MOS temp. :&nbsp;&nbsp;<font
-                  color=#41CD52>25.6 °C</font><br> Min temp. :&nbsp;&nbsp;<font
-                  color=#41CD52>{{ states('number.bms_3_min_temperature',
-                  rounded=True) }} °C</font>
+                  <center>
+                  Remain Capacity :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_3_battery_capacity_remaining', rounded=True) }} Ah</font><br>
+                  Cycle Count :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_3_charging_cycles', rounded=True) }}</font><br>
+                  Delta Cell Vol. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ ((states('sensor.bms_3_max_cell_voltage') | float(0)) -
+                  (states('sensor.bms_3_min_cell_voltage') | float(0))) | round(3) }} V</font><br>
+                  Min Cell Vol. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_3_min_cell_voltage', rounded=True) }} V</font><br>
+                  Min temp. :&nbsp;&nbsp;
+                  <font color=#41CD52>{{ states('sensor.bms_3_min_temperature', rounded=True) }} °C</font>
           - type: grid
             square: false
             columns: 2
@@ -840,16 +1296,22 @@ views:
                   11. 3.311 V / 0.050 Ω<br> 12. 3.312 V / 0.050 Ω<br> 13. 3.313
                   V / 0.050 Ω<br> 14. 3.314 V / 0.050 Ω<br> 15. 3.315 V / 0.050
                   Ω<br> 16. 3.316 V / 0.050 Ω<br> </center>
-          - type: entities
+          - type: entity-filter
             entities:
               - entity: switch.bms_3_online_status_switch
               - entity: switch.bms_3_charge_switch
               - entity: switch.bms_3_discharge_switch
-              - entity: switch.bms_3_balance_switch
-              - entity: number.bms_3_min_cell_voltage
-              - entity: number.bms_3_max_cell_voltage
-              - entity: number.bms_3_min_temperature
-              - entity: number.bms_3_max_temperature
+              - entity: number.bms_3_battery_capacity_number
+              - entity: number.bms_3_battery_soc_number
+              - entity: number.bms_3_current_number
+              - entity: number.bms_3_min_cell_voltage_number
+              - entity: number.bms_3_max_cell_voltage_number
+              - entity: number.bms_3_min_temperature_number
+              - entity: number.bms_3_max_temperature_number
+              - entity: number.bms_3_yambms_errors_bitmask_number
+            conditions:
+              - condition: state
+                state_not: unavailable
   - title: Shunt
     type: sections
     max_columns: 3

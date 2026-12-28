@@ -9,11 +9,7 @@
 ![GitHub stars](https://img.shields.io/github/stars/Sleeper85/esphome-yambms)
 ![GitHub forks](https://img.shields.io/github/forks/Sleeper85/esphome-yambms)
 ![GitHub watchers](https://img.shields.io/github/watchers/Sleeper85/esphome-yambms)
-[!["Buy Me A Coffee"](https://img.shields.io/badge/buy%20me%20a%20coffee-donate-yellow.svg)](https://www.buymeacoffee.com/sleeper85)
-
-> [!WARNING]
-> ESPHome `2026.4` introduces major changes, and these may cause problems with YamBMS.
-> This new version of ESPHome will be tested and validated with the upcoming version `1.7.0` of YamBMS, which is currently in the dev branch.
+[![Badge Support](https://img.shields.io/badge/Support-YamBMS-FFDD00?logo=buymeacoffee&logoColor=black)](#support)
 
 > [!TIP]
 > This page contains many links to other README.
@@ -26,15 +22,26 @@
 > You don't have to import a shunt or balancer but you must import at least `one BMS`.
 > You can mix different `BMS` models, the only condition is that the `bms_id` are numbered in order starting from `1` !
 
+> [!IMPORTANT]
+> YamBMS only allows data merging from your **parallel-connected BMS units** !
+> YamBMS **does not work with serial-connected BMS units** !
+> YamBMS is not tied to a particular voltage, you can define the number of cells in series in your battery.
+
 > [!IMPORTANT]  
 > The most important thing for proper functioning of YamBMS is that **the voltage of your BMS is well calibrated**.
-> YamBMS logic is based on the `min_cell_voltage` and `max_cell_voltage` voltages of your `BMS`.
-> If you use `YamBMS`, the internal charging logic of the `JK-PB BMS` will not be used.
-> Please read the [documentation](README.md#contents) and the [setup instructions](documents/README/Hardware_and_schematic_instructions.md).
+> YamBMS logic is based on the cell voltages of your `BMS`.
 
-| ESPHome application to `combine` information coming from<br>your `BMS / Balancer / Shunt` and adds a smart layer before<br>transmitting instructions to your inverter on `RS485 or CAN bus`<br>using the protocols `PYLON`, `SMA`, `Victron` or `LuxPower` (EG4). | <a href="https://www.buymeacoffee.com/Sleeper85" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a> |
-| --- | --- |
-| **Note: Pylontech uses 15S/48V and many others uses 16S/51.2V !**<br><br>Other battery profiles that utilise the **`PYLON`** protocol with different cell counts<br>may also work, e.g. Alpha Ess Smile, BYD Battery-Box LV Flex Lite.<br>Select the correct battery profile in the inverter to match your battery pack !<br><br>**DISCLAIMER:** Working with battery systems involves electrical hazards.<br>Please read the complete documentation before installation and use<br>this project at your own risk. | <a href="https://www.buymeacoffee.com/Sleeper85" target="_blank"><img src="images/BMC_QR.png" alt="Buy Me A Coffee" style="height: 217px !important;width: 217px !important;" ></a> |
+> [!CAUTION]
+> **DISCLAIMER:** Working with battery systems involves electrical hazards.
+> Please read the [documentation](README.md#contents) and the [setup instructions](documents/README/Hardware_and_schematic_instructions.md)
+> before installation and use this project at your own risk.
+
+ESPHome application to `combine` information coming from your `BMS / Balancer / Shunt` and adds a smart layer before transmitting instructions to your inverter on `RS485 or CAN bus` using the protocols `PYLON`, `SMA`, `Victron` or `LuxPower` (EG4).
+
+**Note: Pylontech uses 15S/48V and many others uses 16S/51.2V !**
+
+Other battery profiles that utilise the **`PYLON`** protocol with different cell counts may also work, e.g. Alpha Ess Smile, BYD Battery-Box LV Flex Lite.
+Select the correct battery profile in the inverter to match your battery pack !
 
 **Sends over CAN / RS485 bus to your inverter :**
   - Battery Voltage
@@ -63,15 +70,50 @@ Come and discuss it on the [DIY Solar Forum dedicated topic](https://diysolarfor
 5) [YamBMS charging logic](documents/README/Charging_logic.md)
 6) [Installation procedure](documents/README/Installation_procedure.md)
 7) [Troubleshooting](documents/README/Troubleshooting.md)
-8) [Changelog](documents/README/Changelog.md)
+8) [Changelog](documents/README/changelog/Changelog.md)
+9) [Telemetry](documents/README/Telemetry.md)
 
 ## YamBMS ( Yet another multi-BMS Merging Solution )
 
 ![Image](images/YamBMS_Overview.png "YamBMS Overview")
 
-## Home Assistant
+## Home Assistant dashboard
+
+Available in the [HomeAssistant_Dashboards](HomeAssistant_Dashboards/) folder.
 
 ![Image](images/YamBMS_HA_Dashboard.png "YamBMS HA Dashboard")
+
+## YamBMS Display
+
+> [!TIP]
+> Tested with Waveshare ESP32-S3 Touch-LCD 4.3" and 7".
+
+Currently only available for a resolution of **800x480**.
+
+The display can retrieve information in two different ways :
+
+| HA version (recommended) | ESPHome version |
+| --- | --- |
+| LVGL code executed on a **standalone MCU*** with informations coming from `Home Assistant` (only requires a WiFi connection). This does not overload your **YamBMS MCU***, which already has enough work to do. **Use this YAML =>** [YamBMS_RP_HA_Display.yaml](YamBMS_RP_HA_Display.yaml) | LVGL code executed on the **YamBMS MCU***. In this case, in addition to merging the datas from the `BMS`/`Balancer`/`Shunt` and managing communication with your `inverter`/`charger`, your **YamBMS MCU*** will be overloaded with executing the LVGL display. |
+
+_MCU = an ESP32 / ESP32-S3 / ESP32-P4 / ..._
+
+### YamBMS display
+
+* HA version => [board_options_display_lvgl_package_800x480_blue_navy_ha_yambms.yaml](packages/board/board_options_display_lvgl_package_800x480_blue_navy_ha_yambms.yaml)
+* ESPHome version => [board_options_display_lvgl_package_800x480_blue_navy_esphome.yaml](packages/board/board_options_display_lvgl_package_800x480_blue_navy_esphome.yaml)
+
+![Image](images/YamBMS_Display.png "YamBMS Display")
+
+### YamBMS + Overview display
+
+> [!IMPORTANT]
+> You will need to provide datas (non-YamBMS sensors) coming from your `inverter` / `charger`.
+
+* HA version => [board_options_display_lvgl_package_800x480_blue_navy_ha_full.yaml](packages/board/board_options_display_lvgl_package_800x480_blue_navy_ha_full.yaml)
+
+
+![Image](images/YamBMS_Display_Overview.png "YamBMS Display Overview")
 
 ## Hardware highlighted
 
@@ -142,32 +184,13 @@ rx_pin: 22 # to CAN board CRX (with 4.7K resistor except for SN65HVD230)
 
 ## Requirements
 
-* [ESPHome 2025.11.0 or higher](https://github.com/esphome/esphome/releases)
+* [ESPHome 2026.11.0 or higher](https://github.com/esphome/esphome/releases)
 * ESP32 MCU (buying a board with ≥8MB flash is advised if you intend to monitor multiple BMS)
 * CAN transceiver (only with TJA1050/TJA1051 => 4.7K resistor for 5V to 3V3 level shifing)
 * BMS JK, JBD, Seplos (other BMS brands already integrated with ESPhome can be added easily)
 * Inverters supporting CAN PYLON/GoodWe/SMA/Victron Low Voltage protocol
 * Optional: 48V to 5V DC-DC converter to power the ESP32 from the JK-BMS VBAT pin (URB4805YMD-10WR3 or VRB4805S-6WR3)
 * Optional: JK RS485 adaptor and RS485 to TTL 3V3 adaptor (see schematic section)
-
-## Data collection
-
-> [!NOTE]
-> For your information, in January 2026 there were `160` YamBMS users.
-
-If the ESP32 has an internet connection, the following data is sent to [this script](http://script.opentel.be/yambms.post.php)
-for statistics collection. Only [@Sleeper85](https://github.com/Sleeper85) have access to this information for the production of statistics, the support and the update service.
-
-- ESP32 MAC address
-- YamBMS version
-- Board chip
-- Board name
-- BMS model
-- BMS count
-- CAN bus name
-- CAN bus protocol
-- Uptime
-- Current date and time
 
 ## References
 
@@ -177,3 +200,15 @@ for statistics collection. Only [@Sleeper85](https://github.com/Sleeper85) have 
 * Thanks to [@Fahmula](https://github.com/Fahmula) for developing the `PYLON RS485` component.
 * Thanks to [@uksa007](https://www.patreon.com/Uksa007Codedevelopment) for the development of the first CANBUS code.
 * Thanks to all the [contributors](https://github.com/Sleeper85/esphome-yambms/graphs/contributors).
+
+## Support
+
+YamBMS is free and open source, and will stay that way — no paid features,
+no supporter-only functions, no locked code.
+
+Hosting, the domain and the tools I use to develop it come to about $300 a year,
+out of my own pocket. If YamBMS saved you time or money, a coffee helps cover
+the bill. It doesn't buy anything — the project stays exactly the same either way.
+
+[!["Buy Me A Coffee"](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/sleeper85)
+[!["PayPal"](https://img.shields.io/badge/PayPal-003087?logo=paypal&logoColor=white)](https://paypal.me/Sleeper85)

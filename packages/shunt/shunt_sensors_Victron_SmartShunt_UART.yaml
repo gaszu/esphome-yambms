@@ -1,6 +1,6 @@
-# Updated : 2025.12.22
-# Version : 1.1.5
-# GitHub  : https://github.com/KinDR007/VictronMPPT-ESPHOME
+# Updated : 2026.11.19
+# Version : 1.2.1
+# GitHub  : https://github.com/GHswitt/VictronMPPT-ESPHOME
 
 # YamBMS ( Yet another multi-BMS Merging Solution )
 
@@ -19,14 +19,19 @@
 
 packages:
   shunt_base: !include shunt_base.yaml
+  shunt_uart: !include
+    file: ../board/board_options_itf_${shunt_uart_id}.yaml
+    vars:
+      uart_baud_rate: ${shunt_uart_baud_rate | default(19200)}
+      uart_rx_buffer_size: '256'
 
 # +--------------------------------------+
 # | Component settings                   |
 # +--------------------------------------+
 
 external_components:
-  - source: github://KinDR007/VictronMPPT-ESPHOME@main
-    refresh: 0s
+  - source: github://GHswitt/VictronMPPT-ESPHOME@main
+    refresh: 60min
 
 victron:
   - uart_id: ${shunt_uart_id}
@@ -45,15 +50,18 @@ binary_sensor:
       name: "relay state"
   # Required sensors cannot be retrieved from Shunt
   # online_status
-  - platform: template
-    id: shunt${shunt_id}_online_status
-    device_id: shunt_${shunt_id}
-    name: "Online Status"
-    lambda: |-
-      if (id(shunt${shunt_id}_voltage).state > 0)
-        return true;
-      else
-        return false;
+  - platform: victron
+    victron_id: victron${shunt_id}
+    online:
+      id: shunt${shunt_id}_online_status
+      device_id: shunt_${shunt_id}
+      name: "Online status"
+      trigger_on_initial_state: true
+      on_state:
+        then:
+          - lambda: |-
+              // Pass the current state to the update function
+              id(global_update_fault)(${CAT_SHUNT}, ${shunt_id}, !x);
 
 sensor:
   - platform: victron

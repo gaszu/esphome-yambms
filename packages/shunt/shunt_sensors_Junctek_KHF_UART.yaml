@@ -1,5 +1,5 @@
-# Updated : 2025.12.22
-# Version : 1.1.6
+# Updated : 2026.11.19
+# Version : 1.2.0
 # GitHub  : https://github.com/Sleeper85/esphome-junctek_khf
 
 # YamBMS ( Yet another multi-BMS Merging Solution )
@@ -19,6 +19,10 @@
 
 packages:
   shunt_base: !include shunt_base.yaml
+  shunt_uart: !include
+    file: ../board/board_options_itf_${shunt_uart_id}.yaml
+    vars:
+      uart_baud_rate: ${shunt_uart_baud_rate | default(115200)}
 
 # +--------------------------------------+
 # | Component settings                   |
@@ -26,12 +30,10 @@ packages:
 
 external_components:
   - source: github://Sleeper85/esphome-junctek_khf@main
-    refresh: 0s
+    refresh: 60min
   # - source:
   #     type: local
   #     path: components
-
-# UART baud_rate : 115200
 
 # +--------------------------------------+
 # | Component entities                   |
@@ -44,6 +46,12 @@ binary_sensor:
     id: shunt${shunt_id}_online_status
     device_id: shunt_${shunt_id}
     name: "Online status"
+    trigger_on_initial_state: true
+    on_state:
+      then:
+        - lambda: |-
+            // Pass the current state to the update function
+            id(global_update_fault)(${CAT_SHUNT}, ${shunt_id}, !x);
     lambda: |-
       if (id(shunt${shunt_id}_voltage).state > 0)
         return true;

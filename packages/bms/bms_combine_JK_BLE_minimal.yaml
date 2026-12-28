@@ -1,5 +1,5 @@
-# Updated : 2025.12.22
-# Version : 1.3.3
+# Updated : 2026.08.26
+# Version : 1.3.9
 # GitHub  : https://github.com/syssi/esphome-jk-bms
 
 # YamBMS ( Yet another multi-BMS Merging Solution )
@@ -17,13 +17,13 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <http://www.gnu.org/licenses/gpl.html>.
 
-substitutions:
-  bms_model: "JK"
-  bms_protocol: "BLE"
-
 packages:
   bms_base: !include bms_base.yaml
-  bms_combine: !include bms_combine.yaml
+  bms_combine: !include
+    file: bms_combine.yaml
+    vars:
+      bms_model: "JK"
+      bms_protocol: "BLE"
   bms_temperature_sensor: !include bms_temperature_sensor_2.yaml
   bms_errors_bitmask: !include bms_errors_bitmask_JK_BLE.yaml
   bms_battery_soh: !include bms_base_battery_soh.yaml
@@ -45,18 +45,18 @@ external_components:
 esp32_ble_tracker:
   scan_parameters:
     active: false
-  on_ble_advertise:
-    then:
-      - lambda: |-
-          if (x.get_name().rfind("JK-", 0) == 0 || x.get_name().rfind("JK_", 0) == 0) {
-            ESP_LOGI("ble_adv", "New JK-BMS found");
-            ESP_LOGI("ble_adv", "  Name: %s", x.get_name().c_str());
-            ESP_LOGI("ble_adv", "  MAC address: %s", x.address_str().c_str());
-            ESP_LOGD("ble_adv", "  Advertised service UUIDs:");
-            for (auto uuid : x.get_service_uuids()) {
-              ESP_LOGD("ble_adv", "    - %s", uuid.to_string().c_str());
-            }
-          }
+  # on_ble_advertise:
+  #   then:
+  #     - lambda: |-
+  #         if (x.get_name().rfind("JK-", 0) == 0 || x.get_name().rfind("JK_", 0) == 0) {
+  #           ESP_LOGI("ble_adv", "New JK-BMS found");
+  #           ESP_LOGI("ble_adv", "  Name: %s", x.get_name().c_str());
+  #           ESP_LOGI("ble_adv", "  MAC address: %s", x.address_str().c_str());
+  #           ESP_LOGD("ble_adv", "  Advertised service UUIDs:");
+  #           for (auto uuid : x.get_service_uuids()) {
+  #             ESP_LOGD("ble_adv", "    - %s", uuid.to_string().c_str());
+  #           }
+  #         }
 
 ble_client:
   - id: ble_client${bms_id}
@@ -91,6 +91,7 @@ binary_sensor:
       id: bms${bms_id}_online_status
       device_id: bms_${bms_id}
       name: "online status"
+      trigger_on_initial_state: true
 
 switch:
   - platform: jk_bms_ble
@@ -162,10 +163,9 @@ sensor:
       id: bms${bms_id}_discharging_power
       device_id: bms_${bms_id}
       name: "discharging power"
-    power_tube_temperature:
-      id: bms${bms_id}_power_tube_temperature
+    mosfet_temperature:
       device_id: bms_${bms_id}
-      name: "power tube temperature"
+      name: "mosfet temperature"
     temperature_sensor_1:
       id: bms${bms_id}_temperature_sensor_1
       device_id: bms_${bms_id}
@@ -182,10 +182,10 @@ sensor:
       id: bms${bms_id}_capacity_remaining_ah
       device_id: bms_${bms_id}
       # name: "capacity remaining"
-    total_battery_capacity_setting:
+    full_charge_capacity:
       id: bms${bms_id}_battery_capacity
       device_id: bms_${bms_id}
-      name: "total battery capacity setting"
+      name: "full charge capacity"
     charging_cycles:
       id: bms${bms_id}_charging_cycles_raw
       device_id: bms_${bms_id}
@@ -197,22 +197,29 @@ sensor:
     balancing_current:
       device_id: bms_${bms_id}
       name: "balancing current"
-    errors_bitmask:
-      id: bms${bms_id}_errors_bitmask
-      device_id: bms_${bms_id}
-      name: "errors bitmask"
 
 text_sensor:
   - platform: jk_bms_ble
     jk_bms_ble_id: jk_bms_ble${bms_id}
     errors:
+      device_id: bms_${bms_id}
       name: "errors"
+    errors_bitmask_hex:
+      id: bms${bms_id}_errors_bitmask_hex
       device_id: bms_${bms_id}
-      entity_category: diagnostic
+      name: "errors bitmask hex"
+    balancer_status:
+      device_id: bms_${bms_id}
+      name: "balancer status"
     total_runtime_formatted:
-      name: "total runtime formatted"
       device_id: bms_${bms_id}
-      entity_category: diagnostic
+      name: "total runtime formatted"
+    software_version:
+      device_id: bms_${bms_id}
+      name: "software version"
+    hardware_version:
+      device_id: bms_${bms_id}
+      name: "hardware version"
 
 number:
   - platform: jk_bms_ble
@@ -248,10 +255,10 @@ number:
       id: bms${bms_id}_max_discharge_current
       device_id: bms_${bms_id}
       name: "max discharge current"
-    balance_starting_voltage:
+    balancing_start_voltage:
       id: bms${bms_id}_balance_starting_voltage
       device_id: bms_${bms_id}
-      name: "balance starting voltage"
+      name: "balancing start voltage"
     balance_trigger_voltage:
       id: bms${bms_id}_bms_balance_trigger_voltage
       device_id: bms_${bms_id}

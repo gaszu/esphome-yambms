@@ -1,5 +1,5 @@
-# Updated : 2026.01.14
-# Version : 1.6.0
+# Updated : 2026.12.24
+# Version : 1.8.2
 # GitHub  : https://github.com/Sleeper85/esphome-yambms
 
 # YamBMS ( Yet another multi-BMS Merging Solution )
@@ -17,9 +17,10 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <http://www.gnu.org/licenses/gpl.html>.
 
-######################## YamBMS Local Packages Version #########################
+######################## YamBMS Remote Packages Version ########################
 
-# You need to copy the `packages` folder into the same folder as this YAML in order to compile it.
+# You can compile this YAML directly without the `packages` folder.
+# The packages will be automatically downloaded from GitHub.
 # Don't forget to configure your WiFi credentials in the secrets.yaml
 
 ################################################################################
@@ -33,14 +34,19 @@ logger:
 # | Global Settings                      |
 # +--------------------------------------+
 substitutions:
-  # Name
-  friendly_name : 'YamBMS' # Prefix added in front of the `entity name`, also used to classify them.
-  hostname: 'yambms' # Name of your ESP32 registered on the IP network (DNS name, must be unique).
-  name: '' # This name can be added as a second prefix, both for the `entity display name` and the `entity id`, you can leave it blank.
+  # This project uses the `sub-device` function of ESPHome to prefix entity names.
+  # This allows to group entities into logical devices that appear separately in Home Assistant.
+  hostname: 'yambms' # Name of your ESPHome node registered on the IP network (DNS name must be unique)
+  friendly_name : 'YamBMS' # Name of your board (prefix for board entities)
   # +--------------------------------------+
   # | Shunt Settings                       |
   # +--------------------------------------+
   shunt_update_interval: '5s'  # frequency at which Shunt data is refreshed
+  # +--------------------------------------+
+  # | Health & LED Assignment Logs         |
+  # +--------------------------------------+
+  enable_led_logging: 'false'     # Set to true to see if an led is assigned to a component correctly, logged every 60 seconds
+  enable_health_logging: 'false'  # Set to true to see if component health for all component instances, logged every 60 seconds
 
 
 
@@ -48,56 +54,60 @@ substitutions:
 # | Packages                             |
 # +--------------------------------------+
 
-# PLEASE READ : https://github.com/Sleeper85/esphome-yambms/blob/main/documents/README/YamBMS_LP_YAML.md
+# PLEASE READ : https://github.com/Sleeper85/esphome-yambms/blob/main/documents/README/YamBMS_RP_YAML.md
 
 packages:
-  rpi_pico:
+  remote_packages:
     url: https://github.com/Sleeper85/esphome-yambms
     ref: main
     refresh: 60min
     files:
+
       # board
       - path: packages/board/board_RP2040_RPi_Pico.yaml
-      # uart
-      - path: packages/board/board_options_itf_uart_1.yaml
-      - path: packages/board/board_options_itf_uart_2.yaml
-      - path: packages/board/board_options_itf_uart_3.yaml
-      - path: packages/board/board_options_itf_uart_4.yaml
-      - path: packages/board/board_options_itf_uart_5.yaml
-      - path: packages/board/board_options_itf_uart_6.yaml
+        # vars:
+        #   server_status_led_id: 'virtual_status_light' # led used to show status. Default = esp_light, set specific led or set to 'virtual_status_light' to disable
+        #   network_status_led_id: 'virtual_status_light' # led used to show status. Default = esp_light, set specific led or set to 'virtual_status_light' to disable
+
       # modbus
       - path: packages/board/board_options_itf_modbus.yaml
         vars:
           modbus_role: 'server' # client / server
           modbus_uart_id: 'uart_1' # RS485 board
-          modbus_baud_rate: '19200' # 9600 / 19200 / 11520
+          modbus_baud_rate: '19200' # 9600 / 19200 / 115200 ; the same on every node
+
       # shunt1
       - path: packages/shunt/shunt_modbus_Victron_SmartShunt_UART_minimal.yaml
         vars:
           shunt_id: '1'
           shunt_name: 'Shunt 1'
           shunt_uart_id: 'uart_2'
+          shunt_status_led_id: 'esp_light' # LED used to show status; default = esp_light, comment out to disable
       # shunt2
       - path: packages/shunt/shunt_modbus_Victron_SmartShunt_UART_minimal.yaml
         vars:
           shunt_id: '2'
           shunt_name: 'Shunt 2'
           shunt_uart_id: 'uart_3'
+          shunt_status_led_id: 'esp_light' # LED used to show status; default = esp_light, comment out to disable
       # shunt3
       - path: packages/shunt/shunt_modbus_Victron_SmartShunt_UART_minimal.yaml
         vars:
           shunt_id: '3'
           shunt_name: 'Shunt 3'
           shunt_uart_id: 'uart_4'
+          shunt_status_led_id: 'esp_light' # LED used to show status; default = esp_light, comment out to disable
       # shunt4
       - path: packages/shunt/shunt_modbus_Victron_SmartShunt_UART_minimal.yaml
         vars:
           shunt_id: '4'
           shunt_name: 'Shunt 4'
           shunt_uart_id: 'uart_5'
+          shunt_status_led_id: 'esp_light' # LED used to show status; default = esp_light, comment out to disable
       # shunt5
       - path: packages/shunt/shunt_modbus_Victron_SmartShunt_UART_minimal.yaml
         vars:
           shunt_id: '5'
           shunt_name: 'Shunt 5'
           shunt_uart_id: 'uart_6'
+          shunt_status_led_id: 'esp_light' # LED used to show status; default = esp_light, comment out to disable
